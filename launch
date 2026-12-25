@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+stock_launcher=/usr/bin/omarchy-launch-shell
+stock_cover='"$OMARCHY_PATH/shell/startup-cover.qml"'
+personal_cover='"$HOME/.config/hypr/personal-startup-cover/startup-cover.qml"'
+launcher=$(<"$stock_launcher")
+
+if [[ -r "$HOME/.config/hypr/personal-startup-cover/startup-cover.qml" &&
+      $launcher == *"$stock_cover"* ]]; then
+  exec /usr/bin/bash -c "${launcher/"$stock_cover"/"$personal_cover"}" "$stock_launcher"
+fi
+exec "$stock_launcher"
